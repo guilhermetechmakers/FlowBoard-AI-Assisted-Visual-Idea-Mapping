@@ -1,68 +1,92 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    /* FlowBoard design system - RGB values space-separated */
+    --background: 255 255 255;
+    --foreground: 11 27 43;
+    --primary: 11 99 255;
+    --primary-foreground: 255 255 255;
+    --primary-hover: 9 79 200;
+    --secondary: 90 106 120;
+    --secondary-foreground: 255 255 255;
+    --card: 255 255 255;
+    --card: 255 255 255;
+    --card-muted: 246 248 250;
+    --card-foreground: 11 27 43;
+    --border: 230 233 238;
+    --input: 230 233 238;
+    --ring: 11 99 255;
+    --success: 23 185 120;
+    --warning: 255 176 32;
+    --destructive: 224 36 36;
+    --muted: 246 248 250;
+    --muted-foreground: 90 106 120;
+    --popover: 255 255 255;
+    --popover-foreground: 11 27 43;
+    --radius: 0.5rem;
+    --shadow: 11 27 43;
   }
-  a:hover {
-    color: #747bff;
+
+  .dark {
+    --background: 11 27 43;
+    --foreground: 246 248 250;
+    --primary: 11 99 255;
+    --primary-foreground: 255 255 255;
+    --card: 20 35 52;
+    --card-muted: 20 35 52;
+    --card-foreground: 246 248 250;
+    --border: 50 65 85;
+    --input: 50 65 85;
+    --muted: 30 45 65;
+    --muted-foreground: 148 163 184;
+    --popover: 20 35 52;
+    --popover-foreground: 246 248 250;
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@layer base {
+  * {
+    @apply border-border;
   }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--ring));
+  outline-offset: 2px;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
 }
